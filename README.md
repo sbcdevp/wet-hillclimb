@@ -2,7 +2,7 @@
 
 A rainy hill climb from the driver's seat, drawn live in the browser. WebGPU, no engine, no libraries.
 
-**Play it: https://visionary-malabi-dda979.netlify.app**
+**Play it: https://wet-hillclimb.netlify.app**
 
 ![Wet Hillclimb](src/web/card.jpg)
 
