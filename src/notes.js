@@ -1,0 +1,8 @@
+// PACE NOTES - read off the road itself, the way a co-driver writes them: side, how tight (1 hairpin .. 6 flat), what it does, and how far to the next one.
+const NUM = ['', 'one', 'two', 'three', 'four', 'five', 'six'], FAR = { 50: 'fifty', 100: 'one hundred', 150: 'one fifty', 200: 'two hundred', 250: 'two fifty', 300: 'three hundred' };
+export function makeNotes(T, from, to) {
+  const D = 2, k = [], bends = []; for (let s = from; s < to; s += D) { let a = 0; for (let j = -3; j <= 3; j++) a += T.lerpA(T.K, s + j * 2) / 7; k.push(a); }
+  for (let i = 0; i < k.length;) { if (Math.abs(k[i]) < .0052) { i++; continue; } const sg = Math.sign(k[i]), a = i; let top = i; while (i < k.length && k[i] * sg > .0052) { if (k[i] * sg > k[top] * sg) top = i; i++; } if ((i - a) * D > 14) bends.push({ side: sg, a: from + a * D, b: from + i * D, top: from + top * D, k: Math.abs(k[top]) }); }
+  const grade = q => q > .030 ? 2 : q > .0205 ? 3 : q > .0138 ? 4 : q > .0092 ? 5 : 6, crest = s => { let c = 0; for (let x = s - 25; x < s + 12; x += 3) c = Math.min(c, (T.roadY(x + 9) - 2 * T.roadY(x) + T.roadY(x - 9)) / 81); return c < -.0068; };
+  return bends.map((b, i) => { const n = bends[i + 1], g = grade(b.k), len = b.b - b.a, gapTo = n ? n.a - b.b : 999, far = Math.min(300, Math.round(gapTo / 50) * 50); let t = `${b.side > 0 ? 'right' : 'left'} ${NUM[g]}`; if (len > 105) t += ' long'; if (g < 6 && (b.top - b.a) / len > .62) t += ', tightens'; if (crest(b.a)) t += ', over crest'; if (n && gapTo < 32) t += ', into'; else if (n && far) t += `, ${FAR[far]}`; return { s: b.a, end: b.b, grade: g, side: b.side, text: t }; });
+}

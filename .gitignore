@@ -1,0 +1,9 @@
+.DS_Store
+node_modules/
+# made by `node build.mjs`
+/index.html
+/dist/
+/src/assets.js
+# kept on my computer
+/post/
+/previous-version/
